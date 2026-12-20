@@ -1,6 +1,6 @@
 # k-messaging-inbox
 
-K0573 · 消费去重 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0573 · 消费去重 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 消费端幂等去重收件箱：记录已处理消息 ID 并拒绝同 ID 重复副作用执行，支持有界去重窗口。
 
@@ -11,7 +11,7 @@ K0573 · 消费去重 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import messaging_inbox;`：
 
 ```sh
-k add kense-labs/k-messaging-inbox --version "^0.1.0"
+k add kense-labs/k-messaging-inbox --version "^0.1.1"
 k lock
 k audit
 ```
