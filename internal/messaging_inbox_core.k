@@ -1,4 +1,4 @@
-namespace core;
+namespace messaging_inbox_core;
 import std;
 
 fn hash_id(id: const u8[:]) -> u64 {

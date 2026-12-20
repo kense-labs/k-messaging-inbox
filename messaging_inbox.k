@@ -1,6 +1,6 @@
 namespace messaging_inbox;
 import std;
-import .internal.core;
+import .internal.messaging_inbox_core;
 
 struct InboxStore {
     ids:                u64[16] = [0; 16],
@@ -31,7 +31,7 @@ fn inbox_diagnostic(rc: i64) -> const u8[:] {
 
 fn seed_seen(st: InboxStore&, msg_id: const u8[:]) {
     if st.count < st.capacity {
-        st.ids[st.count] = core::hash_id(msg_id);
+        st.ids[st.count] = messaging_inbox_core::hash_id(msg_id);
         st.count += 1;
     }
 }
@@ -40,7 +40,7 @@ fn accept_once(st: InboxStore&, msg_id: const u8[:]) -> AcceptResult {
     if msg_id.len == 0 {
         return AcceptResult { ok: false, rc: 1, should_process: false, stored: st.count };
     }
-    let mh = core::hash_id(msg_id);
+    let mh = messaging_inbox_core::hash_id(msg_id);
     for i in st.count {
         if st.ids[i] == mh {
             st.duplicates_blocked += 1;
