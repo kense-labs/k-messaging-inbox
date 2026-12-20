@@ -20,5 +20,12 @@ fn main() {
     // 03: isolated replay
     var ib2 = messaging_inbox::new_inbox(4);
     assert(messaging_inbox::accept_once(ib2, "msg-001").ok);
+    // diagnostic coverage
+    assert(messaging_inbox::inbox_diagnostic(0) == "ok");
+    assert(messaging_inbox::inbox_diagnostic(1) == "empty_message_id");
+    assert(messaging_inbox::inbox_diagnostic(2) == "duplicate_message_already_processed");
+    assert(messaging_inbox::inbox_diagnostic(3) == "inbox_dedup_store_full");
+    assert(messaging_inbox::inbox_diagnostic(99) == "unknown_inbox_error");
+    assert(messaging_inbox::inbox_diagnostic(-1) == "unknown_inbox_error");
     print("E2E OK");
 }
