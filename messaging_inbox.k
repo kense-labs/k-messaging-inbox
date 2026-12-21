@@ -50,7 +50,7 @@ fn accept_once(st: InboxStore&, msg_id: const u8[:]) -> AcceptResult {
     if st.count >= st.capacity {
         return AcceptResult { ok: false, rc: 3, should_process: false, stored: st.count };
     }
-    st.ids[st.count] = mh;
+    st.ids[(st.count) & 15] = mh;
     st.count += 1;
     return AcceptResult { ok: true, rc: 0, should_process: true, stored: st.count };
 }
